@@ -105,6 +105,7 @@ const socials = liveSocials();
       <div class="portrait" data-reveal>
         <div class="frame ratio-4-5">
           <img src={site.portrait.src} alt={site.portrait.alt} width="960" height="1200" loading="lazy" decoding="async" />
+          <span class="gleam" aria-hidden="true"></span>
         </div>
         <p class="meta slate"><span>PORTRAIT</span><span>REPLACE ME</span></p>
       </div>
@@ -315,6 +316,7 @@ const socials = liveSocials();
 
   .email:hover {
     color: var(--accent);
+    text-shadow: 0 0 44px rgb(241 91 64 / 0.35);
   }
 
   .email:hover::after {
