@@ -1,0 +1,189 @@
+---
+/**
+ * WHAT I CUT — a category index in the style of a shoot list.
+ *
+ * Each row is one channel of the work with its project count. On
+ * hover a floating preview frame trails the cursor (rAF lerp), showing a
+ * frame from the most recent project in that category. Preview, indent and
+ * arrow exist only where a real pointer exists; everything is static under
+ * reduced motion.
+ */
+import { projects } from "../data/projects";
+
+const categories = ["Commercial", "YouTube", "Social Media", "Motion Graphics"] as const;
+
+const rows = categories.map((category) => {
+  const inCategory = projects.filter((p) => p.category === category);
+  return {
+    category,
+    count: inCategory.length,
+    latest: inCategory[0],
+  };
+});
+---
+
+<section class="services wrap" aria-labelledby="services-title">
+  <div class="section-head" data-reveal>
+    <h2 id="services-title">What I cut</h2>
+    <p class="meta index">({String(rows.length).padStart(2, "0")})</p>
+  </div>
+
+  <ul class="rows" data-reveal style="--reveal-delay: 60ms">
+    {rows.map((row) => (
+      <li class="row">
+        <a href="/work/" data-preview-src={row.latest?.thumb} data-preview-alt={row.latest?.thumbAlt}>
+          <span class="count meta">{String(row.count).padStart(2, "0")}</span>
+          <span class="name">{row.category}</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <div class="preview" data-services-preview aria-hidden="true">
+    <img src={rows[0].latest?.thumb} alt="" width="520" height="293" loading="lazy" decoding="async" />
+    <span class="meta tag">REC</span>
+  </div>
+</section>
+
+<script>
+  const preview = document.querySelector<HTMLElement>("[data-services-preview]");
+  const img = preview?.querySelector("img");
+
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (preview && img && fine.matches && !still.matches) {
+    let x = 0;
+    let y = 0;
+    let tx = 0;
+    let ty = 0;
+    let raf = 0;
+
+    const tick = () => {
+      x += (tx - x) * 0.12;
+      y += (ty - y) * 0.12;
+      preview.style.transform = `translate(${x}px, ${y}px)`;
+      raf = requestAnimationFrame(tick);
+    };
+
+    const onMove = (event: MouseEvent) => {
+      tx = event.clientX + 24;
+      ty = event.clientY - 75;
+    };
+
+    document.querySelectorAll<HTMLAnchorElement>(".row a").forEach((link) => {
+      link.addEventListener("mouseenter", () => {
+        const src = link.dataset.previewSrc;
+        if (src) img.src = src;
+        preview.style.opacity = "1";
+        if (!raf) raf = requestAnimationFrame(tick);
+      });
+
+      link.addEventListener("mouseleave", () => {
+        preview.style.opacity = "0";
+        if (raf) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+        }
+      });
+    });
+
+    window.addEventListener("mousemove", onMove, { passive: true });
+  }
+</script>
+
+<style>
+  .services {
+    position: relative;
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: var(--rule);
+  }
+
+  .row a {
+    display: flex;
+    align-items: baseline;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    padding-block: clamp(1.25rem, 2.5vw, 1.75rem);
+    border-bottom: var(--rule);
+    text-decoration: none;
+    transition: padding-left var(--ui) var(--ease-out);
+  }
+
+  .row .name {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.5rem, 3.5vw, 2.75rem);
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  .row .count {
+    flex: none;
+  }
+
+  .row .arrow {
+    margin-left: auto;
+    color: var(--accent);
+    opacity: 0;
+    transform: translateX(-8px);
+    transition:
+      opacity var(--ui) var(--ease-out),
+      transform var(--ui) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .row a:hover {
+      padding-left: 1.25rem;
+    }
+
+    .row a:hover .arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .row a:hover .name {
+      color: var(--accent);
+    }
+  }
+
+  .preview {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 40;
+    width: 260px;
+    aspect-ratio: 16 / 9;
+    border: var(--rule);
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--ui) var(--ease-out);
+  }
+
+  .preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .preview .tag {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    color: var(--accent);
+  }
+
+  @media (max-width: 56rem), (prefers-reduced-motion: reduce) {
+    .preview {
+      display: none;
+    }
+  }
+</style>

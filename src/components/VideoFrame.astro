@@ -18,11 +18,14 @@ interface Props {
   alt: string;
   /** Shown in the slate under the frame. */
   meta?: string[];
+  /** Corner HUD labels drawn inside the frame — [top-left, top-right, bottom-right]. */
+  hud?: string[];
   eager?: boolean;
   ratio?: "16/9" | "4/5";
 }
 
-const { src, poster, title, alt, meta = [], eager = false, ratio = "16/9" } = Astro.props;
+const { src, poster, title, alt, meta = [], hud = [], eager = false, ratio = "16/9" } = Astro.props;
+const [hudTl, hudTr, hudBr] = hud;
 const video = resolveVideo(src);
 const uid = `video-${Math.random().toString(36).slice(2, 9)}`;
 ---
@@ -68,6 +71,13 @@ const uid = `video-${Math.random().toString(36).slice(2, 9)}`;
           </svg>
         </span>
       </button>
+    )}
+    {hud.length > 0 && (
+      <div class="hud meta" aria-hidden="true">
+        {hudTl && <span class="hud-tl">{hudTl}</span>}
+        {hudTr && <span class="hud-tr">{hudTr}</span>}
+        {hudBr && <span class="hud-br">{hudBr}</span>}
+      </div>
     )}
   </div>
 
@@ -159,5 +169,39 @@ const uid = `video-${Math.random().toString(36).slice(2, 9)}`;
   .note code {
     font-family: var(--font-mono);
     text-transform: none;
+  }
+
+  .hud {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    font-size: 0.625rem;
+  }
+
+  .hud span {
+    position: absolute;
+    padding: 0.4rem 0.55rem;
+  }
+
+  .hud-tl {
+    top: 0;
+    left: 0;
+  }
+
+  .hud-tr {
+    top: 0;
+    right: 0;
+  }
+
+  .hud-br {
+    bottom: 0;
+    right: 0;
+  }
+
+  @media (max-width: 44rem) {
+    .hud {
+      display: none;
+    }
   }
 </style>

@@ -1,5 +1,6 @@
 ---
 import { site } from "../data/site";
+import ScrubBar from "./ScrubBar.astro";
 
 const links = [
   { label: "Work", href: "/#work" },
@@ -23,6 +24,7 @@ const links = [
       {site.availability.available ? site.availability.label : "Currently booked"}
     </p>
   </div>
+  <ScrubBar />
 </header>
 
 <style>

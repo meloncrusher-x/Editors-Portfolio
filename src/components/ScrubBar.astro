@@ -1,0 +1,92 @@
+---
+/**
+ * THE SCRUB — the site's signature interaction.
+ *
+ * The nav's bottom rule doubles as an edit timeline: a vermilion playhead
+ * fills as you scroll and a running timecode (nominal 2:00 runtime at 24fps)
+ * tracks your position, so scrolling the page feels like scrubbing a cut.
+ * Purely informational — an OSD in the bottom-right corner.
+ */
+const frames = 24 * 120;
+---
+
+<div class="scrub" aria-hidden="true">
+  <span class="fill" data-scrub-fill></span>
+</div>
+<p class="tc meta" data-scrub-tc aria-hidden="true">TC 00:00:00:00</p>
+
+<script>
+  const FPS = 24;
+  const RUNTIME = 120;
+
+  function pad(n: number, size = 2) {
+    return String(n).padStart(size, "0");
+  }
+
+  let ticking = false;
+
+  function update() {
+    ticking = false;
+    const fill = document.querySelector<HTMLElement>("[data-scrub-fill]");
+    const tc = document.querySelector<HTMLElement>("[data-scrub-tc]");
+    if (!fill || !tc) return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    fill.style.width = `${(progress * 100).toFixed(2)}%`;
+
+    const total = Math.floor(progress * RUNTIME * FPS);
+    const ff = total % FPS;
+    const ss = Math.floor(total / FPS) % 60;
+    const mm = Math.floor(total / (FPS * 60));
+    tc.textContent = `TC 00:${pad(mm)}:${pad(ss)}:${pad(ff)}`;
+    tc.style.opacity = window.scrollY > window.innerHeight * 0.4 ? "1" : "0";
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  document.addEventListener("astro:after-swap", onScroll);
+  update();
+</script>
+
+<style>
+  .scrub {
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 2px;
+    pointer-events: none;
+  }
+
+  .scrub .fill {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: var(--accent);
+  }
+
+  .tc {
+    position: fixed;
+    right: calc(var(--gutter) / 2);
+    bottom: 1rem;
+    z-index: 60;
+    margin: 0;
+    font-size: 0.6875rem;
+    color: var(--ink-2);
+    opacity: 0;
+    transition: opacity var(--ui) var(--ease-out);
+    pointer-events: none;
+  }
+
+  @media (max-width: 56rem) {
+    .tc {
+      display: none;
+    }
+  }
+</style>
