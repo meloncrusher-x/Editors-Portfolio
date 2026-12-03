@@ -1,0 +1,64 @@
+---
+/**
+ * A slow channel-ident marquee used as a section divider. Purely decorative
+ * (aria-hidden), pauses on hover, and rests entirely under reduced motion.
+ */
+const items = ["Commercial", "YouTube", "Social Media", "Motion Graphics", "Showreel ’25"];
+const strip = [...items, ...items];
+---
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    {strip.map((item) => (
+      <span class="item">{item}<span class="sep">/</span></span>
+    ))}
+  </div>
+</div>
+
+<style>
+  .marquee {
+    overflow: clip;
+    border-block: var(--rule);
+    padding-block: clamp(1rem, 2vw, 1.5rem);
+  }
+
+  .track {
+    display: flex;
+    width: max-content;
+    animation: slide 38s linear infinite;
+  }
+
+  .marquee:hover .track {
+    animation-play-state: paused;
+  }
+
+  .item {
+    display: flex;
+    align-items: baseline;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.375rem, 2.6vw, 2rem);
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+
+  .sep {
+    margin-inline: clamp(1.25rem, 2.5vw, 2rem);
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  @keyframes slide {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .track {
+      animation: none;
+    }
+  }
+</style>

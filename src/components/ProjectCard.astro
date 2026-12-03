@@ -32,6 +32,7 @@ const { project, span, ratio, offset = false, delay = 0, priority = false } = As
         fetchpriority={priority ? "high" : undefined}
         decoding="async"
       />
+      <span class="chip meta" aria-hidden="true">OPEN ↗</span>
     </div>
     <div class="caption">
       <h3>{project.title}</h3>
@@ -76,6 +77,31 @@ const { project, span, ratio, offset = false, delay = 0, priority = false } = As
 
   .caption .meta {
     white-space: nowrap;
+  }
+
+  .chip {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    z-index: 3;
+    padding: 0.35rem 0.6rem;
+    background: var(--bg);
+    border: var(--rule);
+    color: var(--ink);
+    opacity: 0;
+    transform: translateY(4px);
+    transition:
+      opacity var(--ui) var(--ease-out),
+      transform var(--ui) var(--ease-out);
+    pointer-events: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    a:hover .chip,
+    a:focus-visible .chip {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   @media (max-width: 56rem) {
