@@ -32,7 +32,7 @@ export const site = {
    * SAMPLE — no reel file yet, so the poster shows a placeholder state.
    */
   showreel: {
-    title: "Showreel 2025",
+    title: "The Spark — Showreel ’25",
     /** SAMPLE — e.g. "/media/showreel.mp4" or "https://youtube.com/watch?v=…" */
     src: null as string | null,
     poster: "/images/showreel-poster.svg",

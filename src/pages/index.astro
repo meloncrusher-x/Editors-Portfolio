@@ -2,7 +2,7 @@
 import { site } from "../data/site";
 import { featuredProjects, projects } from "../data/projects";
 import Base from "../layouts/Base.astro";
-import VideoFrame from "../components/VideoFrame.astro";
+import SparkHero from "../components/SparkHero.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import Marquee from "../components/Marquee.astro";
 import ServicesIndex from "../components/ServicesIndex.astro";
@@ -37,38 +37,7 @@ const socials = liveSocials();
     },
   ]}
 >
-  {/** Hero */}
-  <section class="hero wrap" aria-labelledby="hero-title">
-    <h1 id="hero-title">
-      <span class="line-mask"><span style="--line-delay: 80ms">STORIES,</span></span>
-      <span class="line-mask"><span style="--line-delay: 160ms">CUT TO <em>THE FRAME.</em></span></span>
-    </h1>
-
-    <p class="marginalia" aria-hidden="true">
-      SHIFAT AHMED · PORTFOLIO 2025 · 23.976 FPS
-    </p>
-
-    <div class="hero-media" data-reveal style="--reveal-delay: 280ms">
-      <VideoFrame
-        src={site.showreel.src}
-        poster={site.showreel.poster}
-        title={site.showreel.title}
-        alt="Showreel poster — replace with a frame from your reel"
-        meta={["REEL_2025", "16:9", site.showreel.duration, "PRORES 422"]}
-        hud={["REEL_2025", "23.976 FPS", "TC 00:00:00:00"]}
-        eager
-      />
-    </div>
-
-    <div class="hero-row" data-reveal style="--reveal-delay: 380ms">
-      <p class="support">{site.intro}</p>
-    </div>
-
-    <div class="cta-row" data-reveal style="--reveal-delay: 440ms">
-      <a class="button" href="/#work">View my work <span class="arrow" aria-hidden="true">→</span></a>
-      <a class="text-link" href="/#contact">Get in touch</a>
-    </div>
-  </section>
+  <SparkHero />
 
   {/** Selected work */}
   <section id="work" class="section" aria-labelledby="work-title">
@@ -167,42 +136,9 @@ const socials = liveSocials();
 </Base>
 
 <style>
-  /* Hero */
-  .hero {
-    padding-block: clamp(4rem, 9vw, 8.5rem) var(--section);
-  }
-
-  .hero h1 {
-    font-size: clamp(3.25rem, 10.5vw, 9.5rem);
-    text-transform: uppercase;
-  }
-
-  .hero-media {
-    margin-top: clamp(1.5rem, 3.5vw, 2.75rem);
-  }
-
-  .hero h1 em,
   #contact-title em {
     font-style: normal;
     color: var(--accent);
-  }
-
-  .hero-row {
-    margin-block: clamp(1.5rem, 3vw, 2.25rem) 0;
-  }
-
-  .support {
-    max-width: 42ch;
-    font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
-    color: var(--ink-2);
-  }
-
-  .cta-row {
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-    margin-top: 1.75rem;
-    flex-wrap: wrap;
   }
 
   /* Work grid */

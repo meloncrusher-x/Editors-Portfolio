@@ -1,0 +1,403 @@
+---
+/**
+ * THE SPARK — scroll-driven hero inspired by The Creation of Adam.
+ *
+ * Two engraved manicule hands (MIT-licensed revival of an 1889 Boston type
+ * cut, fontrevival/font-revival) almost touch at the top of the page. As the
+ * visitor scrolls, the hands part and the showreel — the best cut in the
+ * portfolio — rises into the gap between them. The vermilion spark at the
+ * fingertips ignites the reel and dissolves.
+ *
+ * Static fallback (no JS / reduced motion): hands apart, reel visible,
+ * page scrolls normally.
+ */
+import { site } from "../data/site";
+import VideoFrame from "./VideoFrame.astro";
+---
+
+<section class="spark" data-spark aria-labelledby="hero-title">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="spark-hand" viewBox="73.2174 -1222.5 1789.78 650.5">
+        <title>Engraved pointing hand with a folded cuff, right — monochrome</title>
+        <metadata>Copyright (c) 2026 Harold Lehmann; MIT. Generated from boston-1889-p271-2519; fontrevival/font-revival.</metadata>
+        <path fill="currentColor" transform="scale(1,-1)" d="M1034 1215C973 1204 958 1189 1014 1196C1058 1200 1142 1187 1279 1154C1300 1149 1339 1142 1368 1136C1398 1132 1427 1122 1434 1116C1441 1109 1468 1096 1495 1086C1603 1045 1701 1010 1706 1010C1721 1010 1651 1043 1619 1053C1599 1058 1551 1077 1514 1096C1474 1115 1415 1137 1380 1146C1344 1155 1291 1169 1259 1177C1228 1185 1192 1191 1178 1191C1146 1189 1093 1205 1093 1215C1093 1225 1089 1225 1034 1215ZM432 1185 376 1153 242 1159C168 1162 100 1166 92 1166C68 1169 67 1136 89 1097C101 1073 107 1044 112 976C116 926 127 849 136 804C159 688 157 648 130 693C116 717 107 715 97 685C92 671 84 659 78 659C72 658 74 654 83 646C102 631 174 629 233 643L273 653L321 635C347 624 378 617 390 617C402 617 424 609 439 598C455 588 489 579 515 576L562 572L582 590C595 602 599 610 593 613C586 617 586 623 595 640C602 653 607 670 607 679V693L590 683C581 677 569 662 563 648C551 619 528 609 514 630C509 638 500 642 495 639C477 627 424 650 405 675C384 707 382 765 401 812C408 829 419 863 424 886C430 910 437 938 440 950L446 972L435 950C429 939 415 927 404 924L384 919L377 881C373 860 369 809 369 766L367 689L351 687C340 685 330 692 321 708C313 721 306 727 306 722C306 701 284 710 278 735C272 760 272 834 280 860L285 877L271 865C262 857 258 840 258 804C258 739 248 735 221 785C195 836 174 916 174 970C175 1013 190 1061 204 1061C207 1061 216 1067 221 1074L230 1087L265 1076C301 1064 320 1043 310 1026C304 1016 283 926 282 910C282 886 297 901 318 946C329 972 345 993 351 993C358 993 368 1011 376 1041C385 1071 393 1085 396 1081C402 1076 402 1064 396 1049C392 1037 388 1008 388 986L389 946L396 976C428 1099 447 1144 464 1130C473 1123 477 1124 481 1137C491 1171 518 1198 542 1198C555 1198 566 1195 566 1189C566 1185 572 1181 580 1181H593L577 1193C568 1200 545 1208 525 1211L489 1217L432 1185ZM177 757C177 755 175 753 173 753C171 753 169 755 169 757C169 760 171 762 173 762C175 762 177 760 177 757ZM841 1146 741 1102 680 1101 620 1100 612 1130C603 1166 604 1166 588 1159C578 1155 576 1148 579 1133C585 1109 571 1106 549 1126L535 1140L521 1119C502 1086 493 1047 488 963C483 876 494 877 509 967C515 998 525 1036 530 1052L542 1080L564 1073C624 1055 721 1070 785 1105C802 1114 821 1121 829 1121C835 1121 870 1136 904 1155C990 1201 964 1197 841 1146ZM548 1149C554 1147 561 1148 563 1150C567 1153 562 1155 553 1154C544 1154 542 1152 548 1149ZM821 1095C813 1082 824 1073 834 1084C840 1090 840 1095 835 1099C830 1101 824 1100 821 1095ZM1012 1078C1012 1074 1015 1070 1019 1070C1024 1070 1030 1074 1032 1078C1034 1084 1031 1087 1024 1087C1017 1087 1012 1084 1012 1078ZM1164 1034C1147 1029 1133 1021 1133 1015C1133 1010 1122 994 1109 982L1085 957V973L1084 989L1064 963C1039 930 1029 942 1047 982L1061 1012L1051 1019C1014 1044 999 1010 1020 950C1042 886 1053 877 1111 870C1139 867 1182 857 1206 847L1251 830L1309 835C1356 840 1376 838 1407 826C1453 806 1514 765 1514 750C1514 744 1522 732 1531 723L1547 708V721C1547 728 1536 748 1522 766C1509 784 1498 808 1498 820V842L1482 826L1466 812L1430 830C1385 852 1380 860 1398 873C1408 880 1410 884 1403 887C1398 889 1396 897 1398 905C1402 916 1400 917 1385 913C1349 903 1331 925 1359 946L1372 958L1346 959C1330 959 1313 965 1303 976C1281 1000 1267 993 1266 960C1265 923 1230 883 1230 920C1230 927 1227 933 1223 933C1219 933 1218 942 1221 952C1224 966 1222 969 1212 964C1204 962 1196 963 1194 967C1192 972 1184 973 1179 971C1172 968 1165 971 1162 976C1158 982 1151 981 1139 970C1121 953 1126 968 1148 995C1161 1011 1226 1017 1234 1002C1236 998 1252 996 1269 999C1290 1001 1310 998 1326 989L1351 976L1372 986L1393 995L1411 977C1423 966 1435 961 1446 963C1467 970 1601 930 1659 901C1708 877 1807 864 1817 881C1821 887 1815 890 1800 891C1746 892 1620 935 1620 952C1620 956 1610 959 1598 959C1587 959 1571 963 1563 967C1554 972 1525 978 1498 982C1463 985 1445 991 1438 1003L1427 1019L1335 1027C1284 1032 1232 1037 1218 1039C1205 1041 1180 1038 1164 1034ZM1139 927C1136 924 1131 924 1128 927C1125 930 1128 933 1133 933C1139 933 1141 930 1139 927ZM1320 891 1339 875 1328 861C1315 844 1293 844 1263 860C1234 877 1233 884 1257 897C1283 910 1297 909 1320 891ZM195 1021C197 1017 204 1001 209 987C224 952 244 948 237 982C233 995 228 1011 223 1017C215 1028 189 1031 195 1021ZM1756 983C1756 982 1755 974 1753 966L1751 953L1790 957L1829 960L1838 943C1844 930 1843 924 1834 916C1828 910 1824 901 1827 897C1833 886 1863 915 1863 933C1863 948 1839 963 1806 970C1795 972 1779 976 1772 980C1764 983 1757 985 1756 983ZM1487 876C1493 847 1496 842 1503 850C1510 858 1499 899 1490 899C1485 899 1483 889 1487 876ZM494 810C480 772 482 745 500 745C509 745 520 739 526 732L535 719H514C491 719 487 710 505 693C522 678 539 688 545 718C550 739 557 747 580 753C618 765 636 765 643 753C646 748 654 749 666 757C689 773 741 764 882 718C958 694 1008 683 1048 682C1080 681 1109 678 1113 674C1118 671 1127 672 1133 677C1149 687 1204 687 1210 677C1212 673 1204 663 1193 655L1171 640L1196 624C1213 612 1225 610 1243 616L1267 623L1241 624C1209 625 1201 637 1221 657C1232 670 1253 675 1301 680C1375 686 1398 682 1384 663C1372 648 1375 648 1414 662C1432 669 1454 671 1466 667C1477 664 1497 661 1510 661C1529 661 1526 663 1498 670C1478 674 1456 683 1449 689C1437 700 1265 720 1252 712C1238 704 1052 704 1047 711C1045 716 1034 719 1024 719C1013 719 1003 722 1000 727C996 734 972 739 902 751C884 753 866 758 862 762C858 766 832 776 805 783C778 791 748 801 738 806C724 814 698 813 628 802L537 787L520 811L502 834L494 810ZM1037 739C1037 730 1039 728 1042 735C1044 740 1043 748 1041 751C1038 754 1036 749 1037 739ZM1307 656C1300 635 1305 633 1341 641C1364 647 1367 649 1352 650C1340 651 1327 655 1321 661C1314 669 1311 667 1307 656Z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="stage">
+    <p class="meta corner" aria-hidden="true">THE SPARK · SHOWREEL ’25</p>
+    <p class="marginalia" aria-hidden="true">SHIFAT AHMED · PORTFOLIO 2025 · 23.976 FPS</p>
+
+    <div class="copy" data-spark-copy>
+      <h1 id="hero-title">
+        <span class="line-mask"><span style="--line-delay: 100ms">EVERY STORY</span></span>
+        <span class="line-mask"><span style="--line-delay: 180ms">STARTS WITH <em>A SPARK.</em></span></span>
+      </h1>
+    </div>
+
+    <div class="scene">
+      <div class="spark-video" data-spark-video>
+        <VideoFrame
+          src={site.showreel.src}
+          poster={site.showreel.poster}
+          title={site.showreel.title}
+          alt="Showreel poster — the best cut, revealed between the hands"
+          meta={["REEL_2025", "16:9", site.showreel.duration, "PRORES 422"]}
+          hud={["REEL_2025", "23.976 FPS", "TC 00:00:00:00"]}
+          eager
+        />
+      </div>
+
+      <div class="hand hand-left" aria-hidden="true">
+        <div class="mover" data-spark-left>
+          <svg class="glyph" viewBox="73.2174 -1222.5 1789.78 650.5"><use href="#spark-hand" /></svg>
+        </div>
+      </div>
+
+      <div class="hand hand-right" aria-hidden="true">
+        <div class="mover" data-spark-right>
+          <svg class="glyph glyph-flip" viewBox="73.2174 -1222.5 1789.78 650.5"><use href="#spark-hand" /></svg>
+        </div>
+      </div>
+
+      <span class="spark-dot" data-spark-dot aria-hidden="true"></span>
+    </div>
+
+    <div class="under" data-spark-under>
+      <p class="support">
+        Raw footage reaches for the story it could be. The edit is the spark
+        between them — scroll, and watch it catch.
+      </p>
+      <p class="meta cue">
+        <span>SCROLL · THE REEL COMES ALIVE</span>
+        <span class="cue-arrow" aria-hidden="true">↓</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  function clamp(v: number, min: number, max: number) {
+    return Math.min(max, Math.max(min, v));
+  }
+
+  function smooth(a: number, b: number, v: number) {
+    const t = clamp((v - a) / (b - a), 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+
+  let ticking = false;
+
+  function apply() {
+    ticking = false;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const section = document.querySelector<HTMLElement>("[data-spark]");
+    if (!section) return;
+
+    const range = Math.max(1, section.offsetHeight - window.innerHeight);
+    const p = clamp(-section.getBoundingClientRect().top / range, 0, 1);
+
+    const left = section.querySelector<HTMLElement>("[data-spark-left]");
+    const right = section.querySelector<HTMLElement>("[data-spark-right]");
+    const video = section.querySelector<HTMLElement>("[data-spark-video]");
+    const dot = section.querySelector<HTMLElement>("[data-spark-dot]");
+    const copy = section.querySelector<HTMLElement>("[data-spark-copy]");
+    const under = section.querySelector<HTMLElement>("[data-spark-under]");
+
+    if (left) {
+      left.style.transform = `translate3d(${(-13 * p).toFixed(3)}vw, ${(7 * p).toFixed(3)}vh, 0) rotate(${(-6 * p).toFixed(2)}deg)`;
+    }
+
+    if (right) {
+      right.style.transform = `translate3d(${(13 * p).toFixed(3)}vw, ${(7 * p).toFixed(3)}vh, 0) rotate(${(6 * p).toFixed(2)}deg)`;
+    }
+
+    if (video) {
+      video.style.opacity = smooth(0.15, 0.7, p).toFixed(3);
+      video.style.transform = `translate(-50%, -50%) translate3d(0, ${(5 * (1 - p)).toFixed(3)}vh, 0) scale(${(0.42 + 0.58 * p).toFixed(4)})`;
+    }
+
+    if (dot) {
+      dot.style.opacity = (1 - smooth(0, 0.4, p)).toFixed(3);
+    }
+
+    if (copy) {
+      const fade = 1 - smooth(0.3, 0.75, p);
+      copy.style.opacity = fade.toFixed(3);
+      copy.style.transform = `translateY(${(-48 * (1 - fade)).toFixed(1)}px)`;
+    }
+
+    if (under) {
+      under.style.opacity = (1 - smooth(0.55, 0.9, p)).toFixed(3);
+    }
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(apply);
+    }
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  document.addEventListener("astro:after-swap", onScroll);
+  apply();
+</script>
+
+<style>
+  .spark {
+    position: relative;
+  }
+
+  .stage {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 1rem;
+    padding-top: 6rem;
+    padding-bottom: 2rem;
+    overflow: hidden;
+  }
+
+  .corner {
+    position: absolute;
+    top: 4.75rem;
+    right: var(--gutter);
+    z-index: 4;
+  }
+
+  .copy {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .copy h1 {
+    font-size: clamp(2.75rem, 7.5vw, 7rem);
+    text-transform: uppercase;
+  }
+
+  .copy em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .scene {
+    position: relative;
+    height: clamp(220px, 36vh, 400px);
+  }
+
+  .spark-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    width: min(72vw, 64rem);
+    transform: translate(-50%, -50%);
+  }
+
+  .hand {
+    position: absolute;
+    top: 50%;
+    z-index: 3;
+    width: clamp(260px, 50vw, 780px);
+    pointer-events: none;
+  }
+
+  .hand .mover {
+    will-change: transform;
+  }
+
+  .hand .glyph {
+    display: block;
+    width: 100%;
+    height: auto;
+    color: var(--ink-2);
+  }
+
+  .hand-left {
+    left: calc(50% - 46.5vw);
+  }
+
+  .hand-right {
+    right: calc(50% - 46.5vw);
+  }
+
+  .hand-right .glyph-flip {
+    transform: scaleX(-1);
+  }
+
+  .hand-left .mover {
+    transform-origin: 0% 50%;
+    /* Static default = the parted state, so the reel is visible without JS. */
+    transform: translate3d(-13vw, 7vh, 0) rotate(-6deg);
+  }
+
+  .hand-right .mover {
+    transform-origin: 100% 50%;
+    transform: translate3d(13vw, 7vh, 0) rotate(6deg);
+  }
+
+  .spark-dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 4;
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow:
+      0 0 24px 6px rgb(241 91 64 / 0.45),
+      0 0 90px 30px rgb(241 91 64 / 0.18);
+    animation: spark-flicker 1.8s ease-in-out infinite;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  @keyframes spark-flicker {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+
+    50% {
+      transform: scale(1.3);
+    }
+  }
+
+  .under {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    flex-wrap: wrap;
+    pointer-events: none;
+  }
+
+  .support {
+    max-width: 44ch;
+    font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+    color: var(--ink-2);
+  }
+
+  .cue {
+    display: none;
+    align-items: baseline;
+    gap: 0.6rem;
+    white-space: nowrap;
+  }
+
+  .cue-arrow {
+    display: inline-block;
+    color: var(--accent);
+    animation: cue-drop 1.6s var(--ease-out) infinite;
+  }
+
+  @keyframes cue-drop {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(4px);
+    }
+  }
+
+  /* Scroll-driven state: pin the stage and start with the hands touching. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .spark {
+      height: 240vh;
+    }
+
+    .stage {
+      position: sticky;
+      top: 0;
+    }
+
+    .cue {
+      display: flex;
+    }
+
+    .hand .mover {
+      transform: none;
+    }
+
+    .spark-video {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.42);
+    }
+
+    .spark-dot {
+      opacity: 1;
+    }
+  }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: reduce) {
+    .spark {
+      height: auto;
+    }
+
+    .stage {
+      position: relative;
+    }
+
+    .spark-dot {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spark-dot {
+      display: none;
+    }
+  }
+
+  @media (max-width: 56rem) {
+    .hand {
+      width: clamp(200px, 46vw, 420px);
+    }
+
+    .hand-left {
+      left: calc(50% - 42.9vw);
+    }
+
+    .hand-right {
+      right: calc(50% - 42.9vw);
+    }
+
+    .spark-video {
+      width: 94vw;
+    }
+
+    .scene {
+      height: clamp(180px, 30vh, 300px);
+    }
+
+    .corner {
+      display: none;
+    }
+
+    .under {
+      flex-direction: column;
+      gap: 1rem;
+    }
+  }
+
+  @media (max-width: 56rem) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .spark {
+      height: 200vh;
+    }
+  }
+</style>
