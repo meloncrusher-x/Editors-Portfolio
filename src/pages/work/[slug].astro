@@ -1,0 +1,242 @@
+---
+import { site } from "../../data/site";
+import { projects, getProject, nextProject } from "../../data/projects";
+import Base from "../../layouts/Base.astro";
+import VideoFrame from "../../components/VideoFrame.astro";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const next = nextProject(project.slug);
+const meta = [
+  ["Client", project.client],
+  ["Year", String(project.year)],
+  ["Category", project.category],
+  ["Role", project.role],
+  ...(project.software.length > 0 ? [["Software", project.software.join(", ")]] : []),
+];
+---
+
+<Base
+  title={`${project.title} — ${site.name}`}
+  description={project.summary}
+  ogImage={project.poster}
+  schema={[
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      name: project.title,
+      description: project.summary,
+      thumbnailUrl: new URL(project.poster, Astro.site)?.href,
+      uploadDate: `${project.year}-01-01`,
+    },
+  ]}
+>
+  <article>
+    <header class="wrap head">
+      <p class="meta" data-reveal>
+        <a class="crumb" href="/work/">← All work</a>
+        <span aria-hidden="true"> / </span>
+        {String(project.year)} · {project.category}
+      </p>
+      <h1 data-reveal style="--reveal-delay: 60ms">{project.title}</h1>
+      <p class="summary" data-reveal style="--reveal-delay: 120ms">{project.summary}</p>
+    </header>
+
+    <div class="wrap" data-reveal style="--reveal-delay: 160ms">
+      <VideoFrame
+        src={project.video.src}
+        poster={project.poster}
+        title={project.title}
+        alt={`${project.title} — video placeholder poster`}
+        meta={[project.category.toUpperCase(), String(project.year)]}
+      />
+    </div>
+
+    <section class="wrap meta-grid-section" aria-label="Project details">
+      <dl class="meta-grid" data-reveal>
+        {meta.map(([label, value]) => (
+          <div>
+            <dt class="meta">{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    {project.stills.length > 0 && (
+      <section class="wrap stills" aria-label="Selected frames">
+        <div class="section-head" data-reveal>
+          <h2>Frames</h2>
+          <p class="meta index">({String(project.stills.length).padStart(2, "0")})</p>
+        </div>
+        <div class="stills-grid">
+          {project.stills.map((still, i) => (
+            <figure
+              class="frame"
+              data-reveal
+              style={`--reveal-delay: ${i * 60}ms; grid-column: ${i === 0 ? "1 / span 8" : "span 5"}`}
+            >
+              <img src={still.src} alt={still.alt} width="1280" height="720" loading="lazy" decoding="async" />
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="wrap approach" aria-label="Creative approach">
+      <div class="section-head" data-reveal>
+        <h2>Approach</h2>
+      </div>
+      {project.approach.map((paragraph, i) => (
+        <p data-reveal style={`--reveal-delay: ${i * 60}ms`}>{paragraph}</p>
+      ))}
+    </section>
+
+    <nav class="next" aria-label="Next project">
+      <a href={`/work/${next.slug}/`}>
+        <div class="wrap next-row">
+          <p class="meta">Next project</p>
+          <p class="next-title">
+            {next.title}
+            <span class="arrow" aria-hidden="true">→</span>
+          </p>
+          <p class="meta">{next.category} — {next.year}</p>
+        </div>
+      </a>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .head {
+    padding-block: clamp(3rem, 6vw, 5.5rem) clamp(2rem, 4vw, 3rem);
+  }
+
+  .head h1 {
+    font-size: clamp(2.75rem, 7.5vw, 6.5rem);
+    max-width: 14ch;
+    margin-top: 1.25rem;
+  }
+
+  .crumb {
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .crumb:hover {
+    color: var(--accent);
+  }
+
+  .summary {
+    margin-top: 1.5rem;
+    max-width: 56ch;
+    font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+    color: var(--ink-2);
+  }
+
+  .meta-grid-section {
+    padding-block: clamp(2.5rem, 5vw, 4rem) 0;
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 1.5rem 2rem;
+    margin: 0;
+  }
+
+  .meta-grid div {
+    border-top: var(--rule);
+    padding-top: 0.85rem;
+  }
+
+  .meta-grid dd {
+    margin: 0.35rem 0 0;
+    font-size: 0.9375rem;
+  }
+
+  .stills,
+  .approach {
+    padding-block: var(--section);
+  }
+
+  .stills-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: clamp(1.25rem, 2.5vw, 2.5rem);
+  }
+
+  .stills-grid figure {
+    margin: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  @media (max-width: 56rem) {
+    .stills-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .stills-grid figure {
+      grid-column: 1 / -1 !important;
+    }
+  }
+
+  .approach p {
+    max-width: 62ch;
+    color: var(--ink-2);
+    margin-bottom: 1.25rem;
+  }
+
+  .approach .section-head {
+    margin-bottom: 2rem;
+  }
+
+  .next {
+    border-top: var(--rule);
+  }
+
+  .next a {
+    display: block;
+    text-decoration: none;
+  }
+
+  .next-row {
+    padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .next-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2rem, 5.5vw, 4.5rem);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-block: 0.9rem;
+    transition: color var(--ui) var(--ease-out);
+  }
+
+  .next .arrow {
+    display: inline-block;
+    margin-left: 0.75rem;
+    transition: transform var(--ui) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .next a:hover .next-title {
+      color: var(--accent);
+    }
+
+    .next a:hover .arrow {
+      transform: translateX(6px);
+    }
+  }
+
+  .next a:active .next-title {
+    transform: scale(0.99);
+  }
+</style>

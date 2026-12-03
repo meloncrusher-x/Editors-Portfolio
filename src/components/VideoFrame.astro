@@ -1,0 +1,163 @@
+---
+/**
+ * The cinematic video frame used by the showreel and every project page.
+ *
+ * Rendering contract:
+ * - Shows the poster until the visitor presses play — nothing loads before.
+ * - Local files become a <video>; YouTube/Vimeo URLs become an iframe
+ *   created at click time.
+ * - With no `src`, the frame stays a poster and the play button surfaces a
+ *   clear placeholder message instead of doing nothing.
+ */
+import { resolveVideo } from "../utils/video";
+
+interface Props {
+  src: string | null;
+  poster: string;
+  title: string;
+  alt: string;
+  /** Shown in the slate under the frame. */
+  meta?: string[];
+  eager?: boolean;
+  ratio?: "16/9" | "4/5";
+}
+
+const { src, poster, title, alt, meta = [], eager = false, ratio = "16/9" } = Astro.props;
+const video = resolveVideo(src);
+const uid = `video-${Math.random().toString(36).slice(2, 9)}`;
+---
+
+<figure class="video-frame" data-video-frame={uid}>
+  <div class="frame" data-ratio={ratio}>
+    <img
+      src={poster}
+      alt={alt}
+      width="1920"
+      height="1080"
+      loading={eager ? "eager" : "lazy"}
+      fetchpriority={eager ? "high" : undefined}
+      decoding="async"
+      data-poster
+    />
+
+    {video.kind === "file" && (
+      <button class="play" type="button" data-play data-file-src={video.src} aria-label={`Play ${title}`}>
+        <span class="disc">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5.5v13l11-6.5z" />
+          </svg>
+        </span>
+      </button>
+    )}
+
+    {video.kind === "embed" && (
+      <button class="play" type="button" data-play aria-label={`Play ${title}`} data-embed-src={video.src} data-provider={video.provider}>
+        <span class="disc">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5.5v13l11-6.5z" />
+          </svg>
+        </span>
+      </button>
+    )}
+
+    {video.kind === "none" && (
+      <button class="play" type="button" data-play-placeholder aria-label={`${title} — video coming soon`}>
+        <span class="disc">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5.5v13l11-6.5z" />
+          </svg>
+        </span>
+      </button>
+    )}
+  </div>
+
+  <figcaption class="meta slate">
+    <span data-slate>{title}</span>
+    {meta.length > 0 && <span>{meta.join(" · ")}</span>}
+  </figcaption>
+
+  <p class="meta note" data-note hidden>
+    Placeholder — add a video source (local file, YouTube or Vimeo URL) in
+    <code>src/data/</code> to make this frame play.
+  </p>
+</figure>
+
+<script>
+  function mount(frame: HTMLElement) {
+    const play = frame.querySelector<HTMLButtonElement>("[data-play]");
+    const placeholder = frame.querySelector<HTMLButtonElement>("[data-play-placeholder]");
+    const poster = frame.querySelector<HTMLImageElement>("[data-poster]");
+    const host = poster?.parentElement;
+    const note = frame.querySelector<HTMLElement>("[data-note]");
+
+    placeholder?.addEventListener("click", () => {
+      if (note) note.hidden = false;
+    });
+
+    play?.addEventListener("click", () => {
+      if (!host || !poster) return;
+
+      if (play.dataset.embedSrc) {
+        const iframe = document.createElement("iframe");
+        iframe.src = play.dataset.embedSrc;
+        iframe.title = play.getAttribute("aria-label") ?? "Video player";
+        iframe.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media";
+        iframe.allowFullscreen = true;
+        iframe.className = "embedded";
+        poster.replaceWith(iframe);
+      } else if (play.dataset.fileSrc) {
+        const el = document.createElement("video");
+        el.src = play.dataset.fileSrc;
+        el.controls = true;
+        el.playsInline = true;
+        el.autoplay = true;
+        el.className = "embedded";
+        poster.replaceWith(el);
+      }
+
+      play.remove();
+      const slate = frame.querySelector("[data-slate]");
+      if (slate) slate.textContent = "Now playing";
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-video-frame]").forEach(mount);
+  document.addEventListener("astro:after-swap", () => {
+    document.querySelectorAll<HTMLElement>("[data-video-frame]").forEach(mount);
+  });
+</script>
+
+<style>
+  .video-frame {
+    margin: 0;
+  }
+
+  .frame {
+    aspect-ratio: 16 / 9;
+  }
+
+  .frame[data-ratio="4/5"] {
+    aspect-ratio: 4 / 5;
+  }
+
+  .frame :global(img),
+  .frame :global(video.embedded),
+  .frame :global(iframe.embedded) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 0;
+  }
+
+  .note {
+    margin-top: 0.75rem;
+    color: var(--accent);
+  }
+
+  .note code {
+    font-family: var(--font-mono);
+    text-transform: none;
+  }
+</style>
