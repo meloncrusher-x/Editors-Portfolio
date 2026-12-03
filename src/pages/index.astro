@@ -1,0 +1,353 @@
+---
+import { site } from "../data/site";
+import { featuredProjects, projects } from "../data/projects";
+import Base from "../layouts/Base.astro";
+import VideoFrame from "../components/VideoFrame.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { liveSocials } from "../utils/socials";
+
+/**
+ * Homepage grid — the art direction lives here.
+ * 12-column editorial grid; spans, ratios and offsets are set per card so
+ * the composition is intentional, not a template.
+ */
+const grid = [
+  { span: "1 / span 8", ratio: "16/9" as const, offset: false, priority: true },
+  { span: "9 / span 4", ratio: "4/5" as const, offset: true },
+  { span: "1 / span 5", ratio: "4/5" as const, offset: false },
+  { span: "6 / span 7", ratio: "16/9" as const, offset: true },
+  { span: "1 / span 12", ratio: "16/9" as const, offset: false },
+];
+
+const delays = [0, 60, 90, 120, 90];
+const socials = liveSocials();
+---
+
+<Base
+  title={`${site.name} — ${site.role}`}
+  description={site.intro}
+  schema={[
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: `${site.name} — ${site.role}`,
+      url: Astro.site?.href,
+    },
+  ]}
+>
+  {/** Hero */}
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <h1 id="hero-title">
+      <span class="line-mask"><span style="--line-delay: 80ms">STORIES,</span></span>
+      <span class="line-mask"><span style="--line-delay: 160ms">CUT TO <em>THE FRAME.</em></span></span>
+    </h1>
+
+    <div class="hero-row" data-reveal style="--reveal-delay: 280ms">
+      <p class="support">{site.intro}</p>
+      <p class="meta reel-note">SHOWREEL ‘25 · TC 00:00:00:00</p>
+    </div>
+
+    <div data-reveal style="--reveal-delay: 380ms">
+      <VideoFrame
+        src={site.showreel.src}
+        poster={site.showreel.poster}
+        title={site.showreel.title}
+        alt="Showreel poster — replace with a frame from your reel"
+        meta={["REEL_2025", "16:9", site.showreel.duration, "PRORES 422"]}
+        eager
+      />
+      <div class="cta-row">
+        <a class="button" href="/#work">View my work <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="text-link" href="/#contact">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  {/** Selected work */}
+  <section id="work" class="section" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2 id="work-title">Selected Work</h2>
+        <p class="meta index">({String(projects.length).padStart(2, "0")})</p>
+      </div>
+
+      <div class="work-grid">
+        {featuredProjects.map((project, i) => (
+          <ProjectCard
+            project={project}
+            span={grid[i % grid.length].span}
+            ratio={grid[i % grid.length].ratio}
+            offset={grid[i % grid.length].offset}
+            delay={delays[i % delays.length]}
+            priority={i === 0}
+          />
+        ))}
+      </div>
+
+      <p class="view-all" data-reveal>
+        <a class="text-link" href="/work/">View all projects <span aria-hidden="true">→</span></a>
+      </p>
+    </div>
+  </section>
+
+  {/** About */}
+  <section id="about" class="section" aria-labelledby="about-title">
+    <div class="wrap about-grid">
+      <div class="portrait" data-reveal>
+        <div class="frame ratio-4-5">
+          <img src={site.portrait.src} alt={site.portrait.alt} width="960" height="1200" loading="lazy" decoding="async" />
+        </div>
+        <p class="meta slate"><span>PORTRAIT</span><span>REPLACE ME</span></p>
+      </div>
+
+      <div class="about-body">
+        <div class="section-head" data-reveal>
+          <h2 id="about-title">About</h2>
+        </div>
+
+        <p class="lead" data-reveal style="--reveal-delay: 60ms">{site.intro}</p>
+
+        <blockquote data-reveal style="--reveal-delay: 90ms">
+          <p>{site.philosophy}</p>
+        </blockquote>
+
+        <ul class="strengths" data-reveal style="--reveal-delay: 120ms">
+          {site.strengths.map((s, i) => (
+            <li>
+              <span class="meta">{String(i + 1).padStart(2, "0")}</span>
+              {s}
+            </li>
+          ))}
+        </ul>
+
+        <p class="meta tools" data-reveal style="--reveal-delay: 150ms">
+          <span class="tools-label">Tools</span>
+          {site.tools.join(" / ")}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/** Contact */}
+  <section id="contact" class="section" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 id="contact-title" data-reveal>
+        <span class="line-mask"><span>HAVE A STORY</span></span>
+        <span class="line-mask"><span>TO TELL<em>?</em></span></span>
+      </h2>
+
+      <div class="contact-row" data-reveal style="--reveal-delay: 120ms">
+        <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
+        <p class="meta availability">
+          <span class="dot" aria-hidden="true"></span>
+          {site.availability.available ? site.availability.label : "Currently booked"}
+        </p>
+      </div>
+
+      <ul class="social-row" data-reveal style="--reveal-delay: 180ms">
+        {socials.map((s) => (
+          <li><a class="text-link" href={s.url} rel="me noopener">{s.label} <span aria-hidden="true">↗</span></a></li>
+        ))}
+        <li><a class="text-link" href={`mailto:${site.email}`}>Email <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero */
+  .hero {
+    padding-block: clamp(4rem, 9vw, 8.5rem) var(--section);
+  }
+
+  .hero h1 {
+    font-size: clamp(3.25rem, 10.5vw, 9.5rem);
+    text-transform: uppercase;
+  }
+
+  .hero h1 em,
+  #contact-title em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    margin-block: clamp(2rem, 4vw, 3.5rem) 1.5rem;
+  }
+
+  .support {
+    max-width: 42ch;
+    font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+    color: var(--ink-2);
+  }
+
+  .hero-row .reel-note {
+    white-space: nowrap;
+  }
+
+  .cta-row {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 1.75rem;
+    flex-wrap: wrap;
+  }
+
+  /* Work grid */
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: clamp(2rem, 4vw, 3.5rem) clamp(1.25rem, 2.5vw, 2.5rem);
+  }
+
+  .work-grid :global(.card.offset) {
+    margin-top: clamp(2rem, 6vw, 6rem);
+  }
+
+  .view-all {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  /* About */
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .about-grid .section-head {
+    margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  }
+
+  .lead {
+    font-size: clamp(1.1875rem, 2vw, 1.5rem);
+    line-height: 1.5;
+    max-width: 56ch;
+  }
+
+  blockquote {
+    margin-block: 2rem;
+    padding-left: 1.5rem;
+    border-left: 2px solid var(--accent);
+    max-width: 52ch;
+    color: var(--ink-2);
+  }
+
+  .strengths {
+    list-style: none;
+    margin: 2.25rem 0 0;
+    padding: 0;
+    max-width: 52ch;
+  }
+
+  .strengths li {
+    display: flex;
+    gap: 1.25rem;
+    align-items: baseline;
+    padding-block: 0.85rem;
+    border-top: var(--rule);
+  }
+
+  .strengths .meta {
+    color: var(--accent);
+  }
+
+  .tools {
+    display: flex;
+    gap: 1.25rem;
+    margin-top: 1.75rem;
+    flex-wrap: wrap;
+  }
+
+  .tools-label {
+    color: var(--accent);
+  }
+
+  /* Contact */
+  #contact-title {
+    font-size: clamp(3rem, 9.5vw, 8.5rem);
+    text-transform: uppercase;
+  }
+
+  .contact-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    flex-wrap: wrap;
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .email {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.5rem, 4vw, 3.25rem);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    position: relative;
+    padding-bottom: 0.3rem;
+    transition: color var(--ui) var(--ease-out);
+  }
+
+  .email::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 280ms var(--ease-out);
+  }
+
+  .email:hover {
+    color: var(--accent);
+  }
+
+  .email:hover::after {
+    transform: scaleX(1);
+  }
+
+  .contact-row .availability {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .social-row {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 2.5rem 0 0;
+    padding: 0;
+  }
+
+  /* Responsive recomposition */
+  @media (max-width: 56rem) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .portrait {
+      max-width: 24rem;
+    }
+
+    .hero-row .reel-note {
+      display: none;
+    }
+  }
+</style>

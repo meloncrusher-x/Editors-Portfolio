@@ -1,0 +1,95 @@
+---
+/**
+ * One project in an editorial grid. The whole card is one link; the caption
+ * carries title, category and year. Layout (span + ratio + offset) is passed
+ * in by the page so the grid stays art-directed in one place.
+ */
+import type { Project } from "../data/projects";
+
+interface Props {
+  project: Project;
+  /** Grid-column span on the 12-col desktop grid, e.g. "1 / span 8". */
+  span: string;
+  ratio: "16/9" | "4/5";
+  /** Pushes the card down for the staggered editorial rhythm. */
+  offset?: boolean;
+  delay?: number;
+  priority?: boolean;
+}
+
+const { project, span, ratio, offset = false, delay = 0, priority = false } = Astro.props;
+---
+
+<article class:list={["card", { offset }]} data-reveal style={`--reveal-delay: ${delay}ms; grid-column: ${span}`}>
+  <a href={`/work/${project.slug}/`}>
+    <div class="frame" data-ratio={ratio}>
+      <img
+        src={project.thumb}
+        alt={project.thumbAlt}
+        width={ratio === "16/9" ? "1280" : "960"}
+        height={ratio === "16/9" ? "720" : "1200"}
+        loading={priority ? "eager" : "lazy"}
+        fetchpriority={priority ? "high" : undefined}
+        decoding="async"
+      />
+    </div>
+    <div class="caption">
+      <h3>{project.title}</h3>
+      <p class="meta">{project.category} — {project.year}</p>
+    </div>
+  </a>
+</article>
+
+<style>
+  .card a {
+    display: block;
+    text-decoration: none;
+  }
+
+  .frame {
+    aspect-ratio: 16 / 9;
+  }
+
+  .frame[data-ratio="4/5"] {
+    aspect-ratio: 4 / 5;
+  }
+
+  .caption {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 0.9rem;
+    border-top: 0;
+  }
+
+  h3 {
+    font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    transition: color var(--fast) var(--ease-out);
+  }
+
+  a:hover h3 {
+    color: var(--accent);
+  }
+
+  .caption .meta {
+    white-space: nowrap;
+  }
+
+  @media (max-width: 56rem) {
+    .card {
+      grid-column: 1 / -1 !important;
+    }
+
+    .card.offset {
+      margin-top: 0;
+    }
+
+    .frame,
+    .frame[data-ratio="4/5"] {
+      aspect-ratio: 16 / 9;
+    }
+  }
+</style>

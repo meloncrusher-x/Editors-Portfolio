@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-label="NORTHLIGHT STILL 02 — placeholder frame">
+  <rect width="1920" height="1080" fill="#11110F"/>
+  <rect x="1" y="1" width="1918" height="1078" fill="none" stroke="#30302C" stroke-width="2"/>
+  
+  <path d="M 18 40 V 18 H 40" stroke="#92918B" stroke-width="2" fill="none" />
+  <path d="M 1880 18 H 1902 V 40" stroke="#92918B" stroke-width="2" fill="none" />
+  <path d="M 1902 1040 V 1062 H 1880" stroke="#92918B" stroke-width="2" fill="none" />
+  <path d="M 40 1062 H 18 V 1040" stroke="#92918B" stroke-width="2" fill="none" />
+  <rect x="134" y="267.79" width="86" height="9" fill="#F15B40"/>
+  <text x="134" y="455.24" font-family="'Space Grotesk','Helvetica Neue',Arial,sans-serif" font-weight="600" font-size="163" letter-spacing="-4.89" fill="#F0EEE8">NORTHLIGHT</text>
+  <text x="134" y="624.76" font-family="'Space Grotesk','Helvetica Neue',Arial,sans-serif" font-weight="600" font-size="163" letter-spacing="-4.89" fill="#F0EEE8">STILL 02</text>
+  <text x="134" y="913.8" font-family="'IBM Plex Mono',monospace" font-size="23" letter-spacing="3.22" fill="#92918B">BRAND FILM · TC 00:00:00:00</text>
+  <text x="1786" y="913.8" text-anchor="end" font-family="'IBM Plex Mono',monospace" font-size="23" letter-spacing="3.22" fill="#92918B">SAMPLE FRAME — REPLACE</text>
+</svg>

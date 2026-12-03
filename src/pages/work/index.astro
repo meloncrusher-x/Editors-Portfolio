@@ -1,0 +1,74 @@
+---
+import { site } from "../../data/site";
+import { projects } from "../../data/projects";
+import Base from "../../layouts/Base.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+
+const grid = [
+  { span: "1 / span 7", ratio: "16/9" as const, offset: false },
+  { span: "8 / span 5", ratio: "4/5" as const, offset: true },
+  { span: "1 / span 5", ratio: "4/5" as const, offset: false },
+  { span: "6 / span 7", ratio: "16/9" as const, offset: true },
+  { span: "1 / span 8", ratio: "16/9" as const, offset: false },
+  { span: "9 / span 4", ratio: "4/5" as const, offset: true },
+];
+
+const delays = [0, 60, 90, 120, 60, 90];
+---
+
+<Base
+  title={`Work — ${site.name}`}
+  description={`Selected projects by ${site.name}, ${site.role.toLowerCase()} — commercials, YouTube, social media and motion design.`}
+>
+  <section class="wrap head" aria-labelledby="work-title">
+    <h1 id="work-title" data-reveal>Work</h1>
+    <p class="meta" data-reveal style="--reveal-delay: 80ms">({String(projects.length).padStart(2, "0")} PROJECTS · 2023–2025)</p>
+  </section>
+
+  <section class="wrap" aria-label="All projects">
+    <div class="grid">
+      {projects.map((project, i) => (
+        <ProjectCard
+          project={project}
+          span={grid[i % grid.length].span}
+          ratio={grid[i % grid.length].ratio}
+          offset={grid[i % grid.length].offset}
+          delay={delays[i % delays.length]}
+          priority={i < 2}
+        />
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head {
+    padding-block: clamp(3.5rem, 7vw, 6.5rem) clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .head h1 {
+    font-size: clamp(3rem, 9vw, 8rem);
+    text-transform: uppercase;
+  }
+
+  .head .meta {
+    margin-top: 1rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 2.5vw, 2.5rem);
+    padding-bottom: var(--section);
+  }
+
+  .grid :global(.card.offset) {
+    margin-top: clamp(2rem, 6vw, 6rem);
+  }
+
+  @media (max-width: 56rem) {
+    .grid {
+      gap: 2.5rem;
+    }
+  }
+</style>

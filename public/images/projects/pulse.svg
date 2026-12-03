@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1200" viewBox="0 0 960 1200" role="img" aria-label="PULSE — placeholder frame">
+  <rect width="960" height="1200" fill="#11110F"/>
+  <rect x="1" y="1" width="958" height="1198" fill="none" stroke="#30302C" stroke-width="2"/>
+  
+  <path d="M 18 40 V 18 H 40" stroke="#92918B" stroke-width="2" fill="none" />
+  <path d="M 920 18 H 942 V 40" stroke="#92918B" stroke-width="2" fill="none" />
+  <path d="M 942 1160 V 1182 H 920" stroke="#92918B" stroke-width="2" fill="none" />
+  <path d="M 40 1182 H 18 V 1160" stroke="#92918B" stroke-width="2" fill="none" />
+  <rect x="67" y="505.7" width="43" height="10" fill="#F15B40"/>
+  <text x="67" y="600" font-family="'Space Grotesk','Helvetica Neue',Arial,sans-serif" font-weight="600" font-size="82" letter-spacing="-2.46" fill="#F0EEE8">PULSE</text>
+  <text x="67" y="1114.8" font-family="'IBM Plex Mono',monospace" font-size="13" letter-spacing="1.8200000000000003" fill="#92918B">SOCIAL SERIES · TC 00:00:00:00</text>
+  <text x="893" y="1114.8" text-anchor="end" font-family="'IBM Plex Mono',monospace" font-size="13" letter-spacing="1.8200000000000003" fill="#92918B">SAMPLE FRAME — REPLACE</text>
+</svg>

@@ -1,0 +1,396 @@
+/* ---------------------------------------------------------------------------
+   THE EDIT — design system
+   Palette, type, rhythm and motion for the site. One system, used everywhere.
+--------------------------------------------------------------------------- */
+
+:root {
+  /* Colour */
+  --bg: #11110f;
+  --ink: #f0eee8;
+  --ink-2: #92918b;
+  --accent: #f15b40;
+  --line: #30302c;
+
+  /* Type */
+  --font-display: "Space Grotesk", "Helvetica Neue", sans-serif;
+  --font-body: "Inter", "Helvetica Neue", sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", monospace;
+
+  /* Rhythm */
+  --wrap: 84rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section: clamp(5.5rem, 11vw, 10rem);
+  --rule: 1px solid var(--line);
+
+  /* Motion — Emil's curves: strong ease-out, UI stays under 300ms */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --fast: 160ms;
+  --ui: 240ms;
+  --enter: 640ms;
+}
+
+/* ------------------------------- Reset ---------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ------------------------------ Layout ---------------------------------- */
+
+.wrap {
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section);
+  border-top: var(--rule);
+}
+
+/* Small marginalia — timecodes, categories, metadata. Never an eyebrow: this
+   class is for side notes, slate lines and footers, not labels above titles. */
+.meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+/* --------------------------- Section header ----------------------------- */
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.section-head h2 {
+  font-size: clamp(2rem, 5vw, 3.75rem);
+}
+
+.section-head .index {
+  flex: none;
+}
+
+/* ------------------------------ Buttons --------------------------------- */
+
+/* Solid CTA — steps on hover, presses on click. Verb + object labels. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.5rem;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    transform var(--fast) var(--ease-out),
+    background-color var(--fast) var(--ease-out);
+}
+
+.button .arrow {
+  transition: transform var(--fast) var(--ease-out);
+}
+
+.button:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.button:hover .arrow {
+  transform: translateX(3px);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+/* Text link with a drawn underline. */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+  padding-bottom: 0.25rem;
+  position: relative;
+  transition: color var(--ui) var(--ease-out);
+}
+
+.text-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentcolor;
+  transform: scaleX(0.35);
+  transform-origin: left;
+  transition: transform var(--ui) var(--ease-out);
+}
+
+.text-link:hover::after,
+.text-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.text-link:hover {
+  color: var(--accent);
+}
+
+.text-link:active {
+  transform: scale(0.98);
+}
+
+/* Hover animations only where a real pointer exists. */
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift {
+    transition: transform var(--ui) var(--ease-out);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* --------------------------- Scroll reveals ----------------------------- */
+
+/* Entrances: opacity + a 16px rise. Stagger via --reveal-delay (non-uniform:
+   0 / 60 / 90 / 120ms). Motion runs once, on first view. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity var(--enter) var(--ease-out),
+      transform var(--enter) var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Hero lines rise out of a mask on load. */
+  .line-mask {
+    display: block;
+    overflow: hidden;
+  }
+
+  .line-mask > span {
+    display: block;
+    transform: translateY(110%);
+    animation: line-rise var(--enter) var(--ease-out) forwards;
+    animation-delay: var(--line-delay, 0ms);
+  }
+
+  @keyframes line-rise {
+    to {
+      transform: translateY(0);
+    }
+  }
+}
+
+/* ------------------------------- Frames --------------------------------- */
+
+/* A media frame: 1px border, hidden overflow for the hover zoom, and
+   crop-mark corners drawn with pseudo-elements — the editing-culture motif. */
+.frame {
+  position: relative;
+  border: var(--rule);
+  overflow: hidden;
+  background: #161613;
+}
+
+.frame::before,
+.frame::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.frame::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid var(--ink-2);
+  border-left: 1px solid var(--ink-2);
+}
+
+.frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1px solid var(--ink-2);
+  border-right: 1px solid var(--ink-2);
+}
+
+.frame > img,
+.frame > video,
+.frame > .media-fill {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 400ms var(--ease-out);
+}
+
+/* Subtle zoom on hover — 1.02–1.03, nothing bouncier. */
+@media (hover: hover) and (pointer: fine) {
+  a:hover .frame > img,
+  a:focus-visible .frame > img,
+  .frame:hover > img {
+    transform: scale(1.03);
+  }
+}
+
+.ratio-16-9 {
+  aspect-ratio: 16 / 9;
+}
+
+.ratio-4-5 {
+  aspect-ratio: 4 / 5;
+}
+
+/* --------------------------- Video interaction -------------------------- */
+
+/* Play affordance: an off-white ring and triangle, centred on the poster. */
+.play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 3;
+  width: 100%;
+}
+
+.play .disc {
+  display: grid;
+  place-items: center;
+  width: clamp(4rem, 8vw, 5.5rem);
+  aspect-ratio: 1;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  color: var(--ink);
+  background: rgb(17 17 15 / 0.55);
+  transition:
+    transform var(--ui) var(--ease-out),
+    background-color var(--ui) var(--ease-out),
+    border-color var(--ui) var(--ease-out);
+}
+
+.play .disc svg {
+  width: 30%;
+  translate: 2px 0;
+}
+
+.play:hover .disc,
+.play:focus-visible .disc {
+  transform: scale(1.06);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.play:active .disc {
+  transform: scale(0.97);
+}
+
+/* The slate line under a video frame — file name, ratio, runtime. */
+.slate {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-top: 0.75rem;
+  border-top: 0;
+}
