@@ -62,7 +62,6 @@ const socials = liveSocials();
 
     <div class="hero-row" data-reveal style="--reveal-delay: 380ms">
       <p class="support">{site.intro}</p>
-      <p class="meta reel-note">SHOWREEL ‘25 · TC 00:00:00:00</p>
     </div>
 
     <div class="cta-row" data-reveal style="--reveal-delay: 440ms">
@@ -177,20 +176,8 @@ const socials = liveSocials();
     text-transform: uppercase;
   }
 
-  /* Headline sits on the reel frame — the frame edge cuts behind the type. */
-  .hero h1 {
-    position: relative;
-    z-index: 2;
-  }
-
   .hero-media {
-    margin-top: clamp(1.5rem, 4vw, 3rem);
-  }
-
-  @media (min-width: 56rem) {
-    .hero-media {
-      margin-top: -1.75vw;
-    }
+    margin-top: clamp(1.5rem, 3.5vw, 2.75rem);
   }
 
   .hero h1 em,
@@ -200,10 +187,6 @@ const socials = liveSocials();
   }
 
   .hero-row {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1.5rem 3rem;
     margin-block: clamp(1.5rem, 3vw, 2.25rem) 0;
   }
 
@@ -211,10 +194,6 @@ const socials = liveSocials();
     max-width: 42ch;
     font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
     color: var(--ink-2);
-  }
-
-  .hero-row .reel-note {
-    white-space: nowrap;
   }
 
   .cta-row {
@@ -372,10 +351,6 @@ const socials = liveSocials();
 
     .portrait {
       max-width: 24rem;
-    }
-
-    .hero-row .reel-note {
-      display: none;
     }
   }
 </style>
