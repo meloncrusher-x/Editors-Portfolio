@@ -43,6 +43,8 @@ const uid = `video-${Math.random().toString(36).slice(2, 9)}`;
       data-poster
     />
 
+    <span class="gleam" aria-hidden="true"></span>
+
     {video.kind === "file" && (
       <button class="play" type="button" data-play data-file-src={video.src} aria-label={`Play ${title}`}>
         <span class="disc">
