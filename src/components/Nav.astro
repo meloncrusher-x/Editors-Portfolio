@@ -32,8 +32,25 @@ const links = [
     position: sticky;
     top: 0;
     z-index: 50;
-    background: var(--bg);
+    /* Charcoal glass — content reads as a soft blur behind the bar. */
+    background: rgb(17 17 15 / 0.78);
+    -webkit-backdrop-filter: blur(14px) saturate(1.15);
+    backdrop-filter: blur(14px) saturate(1.15);
     border-bottom: var(--rule);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .nav {
+      background: var(--bg);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .nav {
+      background: var(--bg);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
   }
 
   .bar {
